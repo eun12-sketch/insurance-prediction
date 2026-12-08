@@ -21,6 +21,7 @@ import matplotlib
 matplotlib.use("Agg")  # 창을 띄우지 않고 파일로만 저장
 import matplotlib.pyplot as plt
 import pandas as pd
+from matplotlib import font_manager
 import seaborn as sns
 from sklearn.cluster import KMeans
 from sklearn.compose import ColumnTransformer
@@ -41,8 +42,12 @@ MODEL_PATH = BASE_DIR / "models" / "insurance_model.joblib"
 CLUSTER_PATH = BASE_DIR / "models" / "insurance_cluster.joblib"
 FIG_DIR = BASE_DIR / "figures"
 
-# 한글 폰트 설정 (Windows: Malgun Gothic, macOS: AppleGothic)
-plt.rcParams["font.family"] = ["Malgun Gothic", "AppleGothic", "NanumGothic", "DejaVu Sans"]
+# 한글 폰트 설정: 설치된 폰트 중 하나만 골라 사용 (Windows: Malgun Gothic, macOS: AppleGothic)
+_installed_fonts = {f.name for f in font_manager.fontManager.ttflist}
+for _font in ["Malgun Gothic", "AppleGothic", "NanumGothic"]:
+    if _font in _installed_fonts:
+        plt.rcParams["font.family"] = _font
+        break
 plt.rcParams["axes.unicode_minus"] = False
 
 NUMERIC = ["age", "bmi", "children"]
